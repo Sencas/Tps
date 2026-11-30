@@ -7,19 +7,42 @@
 
     <script type="text/javascript">
 
+      var primoNumero = "";
+      var operatore = "";
+
       function aggiungi(valore) {
         document.getElementById("display").value += valore;
       }
 
-      function cancellaTutto() {
+      function impostaOperatore(op) {
+        primoNumero = document.getElementById("display").value;
+        operatore = op;
         document.getElementById("display").value = "";
       }
 
+      function cancellaTutto() {
+        document.getElementById("display").value = "";
+        primoNumero = "";
+        operatore = "";
+      }
+
       function calcola() {
-        var espressione = document.getElementById("display").value;
-        if (espressione != "") {
-          document.getElementById("display").value = eval(espressione);
+        var secondoNumero = document.getElementById("display").value;
+        var n1 = Number(primoNumero);
+        var n2 = Number(secondoNumero);
+        var ris = 0;
+
+        if (operatore == "+") {
+          ris = n1 + n2;
+        } else if (operatore == "-") {
+          ris = n1 - n2;
+        } else if (operatore == "*") {
+          ris = n1 * n2;
+        } else if (operatore == "/") {
+          ris = n1 / n2;
         }
+
+        document.getElementById("display").value = ris;
       }
 
       function funzioneMath(tipo) {
@@ -55,25 +78,25 @@
           <td><input type="button" style="width:50px; height:35px;" value="1/x" onclick="funzioneMath('reciproco')"></td>
           <td><input type="button" style="width:50px; height:35px;" value="x²" onclick="funzioneMath('quadrato')"></td>
           <td><input type="button" style="width:50px; height:35px;" value="√x" onclick="funzioneMath('radice')"></td>
-          <td><input type="button" style="width:50px; height:35px;" value="÷" onclick="aggiungi('/')"></td>
+          <td><input type="button" style="width:50px; height:35px;" value="÷" onclick="impostaOperatore('/')"></td>
         </tr>
         <tr>
           <td><input type="button" style="width:50px; height:35px;" value="7" onclick="aggiungi('7')"></td>
           <td><input type="button" style="width:50px; height:35px;" value="8" onclick="aggiungi('8')"></td>
           <td><input type="button" style="width:50px; height:35px;" value="9" onclick="aggiungi('9')"></td>
-          <td><input type="button" style="width:50px; height:35px;" value="×" onclick="aggiungi('*')"></td>
+          <td><input type="button" style="width:50px; height:35px;" value="×" onclick="impostaOperatore('*')"></td>
         </tr>
         <tr>
           <td><input type="button" style="width:50px; height:35px;" value="4" onclick="aggiungi('4')"></td>
           <td><input type="button" style="width:50px; height:35px;" value="5" onclick="aggiungi('5')"></td>
           <td><input type="button" style="width:50px; height:35px;" value="6" onclick="aggiungi('6')"></td>
-          <td><input type="button" style="width:50px; height:35px;" value="-" onclick="aggiungi('-')"></td>
+          <td><input type="button" style="width:50px; height:35px;" value="-" onclick="impostaOperatore('-')"></td>
         </tr>
         <tr>
           <td><input type="button" style="width:50px; height:35px;" value="1" onclick="aggiungi('1')"></td>
           <td><input type="button" style="width:50px; height:35px;" value="2" onclick="aggiungi('2')"></td>
           <td><input type="button" style="width:50px; height:35px;" value="3" onclick="aggiungi('3')"></td>
-          <td><input type="button" style="width:50px; height:35px;" value="+" onclick="aggiungi('+')"></td>
+          <td><input type="button" style="width:50px; height:35px;" value="+" onclick="impostaOperatore('+')"></td>
         </tr>
         <tr>
           <td><input type="button" style="width:50px; height:35px;" value="C" onclick="cancellaTutto()"></td>
