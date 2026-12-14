@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <title>E-Commerce - Scontrino</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" type="text/css" href="https://printjs-4de6.kxcdn.com/print.min.css">
+    <script src="https://printjs-4de6.kxcdn.com/print.min.js"></script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      .menu {
+        background-color: #333333;
+        overflow: hidden;
+        padding: 10px;
+      }
+
+      .menu a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 15px;
+        display: inline-block;
+      }
+
+      .menu a:hover {
+        background-color: #555555;
+      }
+
+      .contenitore {
+        width: 90%;
+        max-width: 500px;
+        margin: 20px auto;
+        padding: 20px;
+        border: 1px solid #333333;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      }
+
+      th, td {
+        border: 1px solid #cccccc;
+        padding: 8px;
+        text-align: left;
+      }
+
+      input[type="button"] {
+        padding: 10px 20px;
+        cursor: pointer;
+        margin-top: 15px;
+      }
+
+      @media only screen and (max-width: 600px) {
+        .menu a {
+          display: block;
+          width: 100%;
+        }
+      }
+    </style>
+
+    <script type="text/javascript">
+
+      function testoInVettore(testo) {
+        var vettore = [];
+        if (testo == null || testo == "") {
+          return vettore;
+        }
+
+        var parola = "";
+        for (var i = 0; i < testo.length; i++) {
+          if (testo[i] == ",") {
+            vettore.push(parola);
+            parola = "";
+          } else {
+            parola = parola + testo[i];
+          }
+        }
+        vettore.push(parola);
+        return vettore;
+      }
+
+      function generaScontrino() {
+        var carrelloNomi = testoInVettore(localStorage.getItem("carrelloNomi"));
+        var carrelloPrezzi = testoInVettore(localStorage.getItem("carrelloPrezzi"));
+        var areaScontrino = document.getElementById("areaDaStampare");
+
+        if (carrelloNomi.length == 0) {
+          areaScontrino.innerHTML = "<p>Nessun acquisto effettuato.</p>";
+          return;
+        }
+
+        var totale = 0;
+        var htmlTabella = "<h2>SCONTRINO FISCALE</h2>" +
+                          "<p>Negozio E-Commerce Scolastico</p>" +
+                          "<table>" +
+                          "<tr><th>Articolo</th><th>Prezzo</th></tr>";
+
+        for (var i = 0; i < carrelloNomi.length; i++) {
+          var prezzoNumero = Number(carrelloPrezzi[i]);
+          htmlTabella += "<tr>" +
+                           "<td>" + carrelloNomi[i] + "</td>" +
+                           "<td>€ " + prezzoNumero.toFixed(2) + "</td>" +
+                         "</tr>";
+          totale = totale + prezzoNumero;
+        }
+
+        htmlTabella += "<tr><td><b>TOTALE PAGATO</b></td><td><b>€ " + totale.toFixed(2) + "</b></td></tr>";
+        htmlTabella += "</table>";
+
+        areaScontrino.innerHTML = htmlTabella;
+      }
+
+      function stampaConPrintJS() {
+        printJS({
+          printable: 'areaDaStampare',
+          type: 'html',
+          header: 'Ricevuta di Acquisto'
+        });
+      }
+
+    </script>
+  </head>
+
+  <body onload="generaScontrino();">
+
+    <div class="menu">
+      <a href="inserimento.html">1. Inserimento Oggetti</a>
+      <a href="pubblicazione.html">2. Negozio / Pubblicazione</a>
+      <a href="scontrino.html">3. Scontrino Acquisto</a>
+    </div>
+
+    <div class="contenitore">
+      <div id="areaDaStampare"></div>
+
+      <input type="button" value="Stampa Scontrino (Print.js)" onclick="stampaConPrintJS();">
+    </div>
+
+  </body>
+
+</html>
