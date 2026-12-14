@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <title>E-Commerce - Negozio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      .menu {
+        background-color: #333333;
+        overflow: hidden;
+        padding: 10px;
+      }
+
+      .menu a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 15px;
+        display: inline-block;
+      }
+
+      .menu a:hover {
+        background-color: #555555;
+      }
+
+      .riga {
+        width: 90%;
+        margin: 20px auto;
+        overflow: hidden;
+      }
+
+      .colonna-prodotti {
+        float: left;
+        width: 65%;
+        padding-right: 15px;
+      }
+
+      .colonna-carrello {
+        float: left;
+        width: 35%;
+        border: 1px solid #cccccc;
+        padding: 15px;
+        background-color: #f9f9f9;
+      }
+
+      .scheda-prodotto {
+        border: 1px solid #cccccc;
+        padding: 15px;
+        margin-bottom: 15px;
+      }
+
+      input[type="button"] {
+        padding: 8px 15px;
+        cursor: pointer;
+      }
+
+      @media only screen and (max-width: 700px) {
+        .colonna-prodotti, .colonna-carrello {
+          width: 100%;
+          float: none;
+          padding-right: 0;
+          margin-bottom: 20px;
+        }
+        .menu a {
+          display: block;
+          width: 100%;
+        }
+      }
+    </style>
+
+    <script type="text/javascript">
+
+      var vetNomi = [];
+      var vetPrezzi = [];
+      var vetDescrizioni = [];
+
+      var carrelloNomi = [];
+      var carrelloPrezzi = [];
+
+      function testoInVettore(testo) {
+        var vettore = [];
+        if (testo == null || testo == "") {
+          return vettore;
+        }
+
+        var parola = "";
+        for (var i = 0; i < testo.length; i++) {
+          if (testo[i] == ",") {
+            vettore.push(parola);
+            parola = "";
+          } else {
+            parola = parola + testo[i];
+          }
+        }
+        vettore.push(parola);
+        return vettore;
+      }
+
+      function caricaPagina() {
+        vetNomi = testoInVettore(localStorage.getItem("nomiProdotti"));
+        vetPrezzi = testoInVettore(localStorage.getItem("prezziProdotti"));
+        vetDescrizioni = testoInVettore(localStorage.getItem("descrizioniProdotti"));
+
+        carrelloNomi = testoInVettore(localStorage.getItem("carrelloNomi"));
+        carrelloPrezzi = testoInVettore(localStorage.getItem("carrelloPrezzi"));
+
+        mostraProdotti();
+        mostraCarrello();
+      }
+
+      function mostraProdotti() {
+        var contenitore = document.getElementById("elencoProdotti");
+        contenitore.innerHTML = "";
+
+        if (vetNomi.length == 0) {
+          contenitore.innerHTML = "<p>Nessun prodotto disponibile. Vai nella pagina Inserimento.</p>";
+          return;
+        }
+
+        for (var i = 0; i < vetNomi.length; i++) {
+          contenitore.innerHTML +=
+            "<div class='scheda-prodotto'>" +
+              "<h3>" + vetNomi[i] + "</h3>" +
+              "<p>" + vetDescrizioni[i] + "</p>" +
+              "<p><b>Prezzo: € " + Number(vetPrezzi[i]).toFixed(2) + "</b></p>" +
+              "<input type='button' value='Aggiungi al carrello' onclick='aggiungiAlCarrello(" + i + ");'>" +
+            "</div>";
+        }
+      }
+
+      function aggiungiAlCarrello(indice) {
+        carrelloNomi.push(vetNomi[indice]);
+        carrelloPrezzi.push(vetPrezzi[indice]);
+
+        localStorage.setItem("carrelloNomi", carrelloNomi);
+        localStorage.setItem("carrelloPrezzi", carrelloPrezzi);
+
+        mostraCarrello();
+      }
+
+      function svuotaCarrello() {
+        carrelloNomi = [];
+        carrelloPrezzi = [];
+
+        localStorage.setItem("carrelloNomi", "");
+        localStorage.setItem("carrelloPrezzi", "");
+
+        mostraCarrello();
+      }
+
+      function mostraCarrello() {
+        var divCarrello = document.getElementById("riepilogoCarrello");
+        var totale = 0;
+        divCarrello.innerHTML = "";
+
+        if (carrelloNomi.length == 0) {
+          divCarrello.innerHTML = "<p>Il carrello è vuoto.</p>";
+          return;
+        }
+
+        for (var i = 0; i < carrelloNomi.length; i++) {
+          var prezzoNumero = Number(carrelloPrezzi[i]);
+          divCarrello.innerHTML += "<p>- " + carrelloNomi[i] + " (€ " + prezzoNumero.toFixed(2) + ")</p>";
+          totale = totale + prezzoNumero;
+        }
+
+        divCarrello.innerHTML += "<hr><p><b>Totale: € " + totale.toFixed(2) + "</b></p>";
+      }
+
+      function vaiAlloScontrino() {
+        if (carrelloNomi.length == 0) {
+          alert("Aggiungi almeno un prodotto al carrello prima di acquistare!");
+          return;
+        }
+        window.location.href = "scontrino.html";
+      }
+
+    </script>
+  </head>
+
+  <body onload="caricaPagina();">
+
+    <div class="menu">
+      <a href="inserimento.html">1. Inserimento Oggetti</a>
+      <a href="pubblicazione.html">2. Negozio / Pubblicazione</a>
+      <a href="scontrino.html">3. Scontrino Acquisto</a>
+    </div>
+
+    <div class="riga">
+
+      <div class="colonna-prodotti">
+        <h2>Oggetti in Vendita</h2>
+        <div id="elencoProdotti"></div>
+      </div>
+
+      <div class="colonna-carrello">
+        <h2>Il tuo Carrello</h2>
+        <div id="riepilogoCarrello"></div>
+        <br>
+        <input type="button" value="Conferma e Vai allo Scontrino" onclick="vaiAlloScontrino();">
+        <br><br>
+        <input type="button" value="Svuota Carrello" onclick="svuotaCarrello();">
+      </div>
+
+    </div>
+
+  </body>
+
+</html>
