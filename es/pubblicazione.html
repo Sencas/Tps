@@ -59,6 +59,13 @@
         margin-bottom: 15px;
       }
 
+      input[type="text"] {
+        width: 100%;
+        padding: 8px;
+        margin-top: 4px;
+        margin-bottom: 10px;
+      }
+
       input[type="button"] {
         padding: 8px 15px;
         cursor: pointer;
@@ -182,6 +189,32 @@
           alert("Aggiungi almeno un prodotto al carrello prima di acquistare!");
           return;
         }
+
+        var nomeCliente = document.getElementById("nomeCliente").value;
+        var cognomeCliente = document.getElementById("cognomeCliente").value;
+        var cfCliente = document.getElementById("cfCliente").value.toUpperCase();
+
+        var regLettere = new RegExp("^[A-Za-zÀ-ù\\s]{2,}$");
+        var regCF = new RegExp("^[A-Z]{6}[0-9]{2}[A-Z][0-9]{2}[A-Z][0-9]{3}[A-Z]$");
+
+        if (regLettere.test(nomeCliente) == false) {
+          alert("Inserisci un nome valido (solo lettere, minimo 2 caratteri)!");
+          return;
+        }
+
+        if (regLettere.test(cognomeCliente) == false) {
+          alert("Inserisci un cognome valido (solo lettere, minimo 2 caratteri)!");
+          return;
+        }
+
+        if (regCF.test(cfCliente) == false) {
+          alert("Codice Fiscale non valido! Deve avere 16 caratteri nel formato corretto.");
+          return;
+        }
+
+        var datiAnagrafici = [nomeCliente, cognomeCliente, cfCliente];
+        localStorage.setItem("anagraficaCliente", datiAnagrafici);
+
         window.location.href = "scontrino.html";
       }
 
@@ -206,6 +239,17 @@
       <div class="colonna-carrello">
         <h2>Il tuo Carrello</h2>
         <div id="riepilogoCarrello"></div>
+        <hr>
+        <h3>Dati Anagrafici per Scontrino</h3>
+        <label>Nome:</label>
+        <input type="text" id="nomeCliente" placeholder="Es. Mario">
+
+        <label>Cognome:</label>
+        <input type="text" id="cognomeCliente" placeholder="Es. Rossi">
+
+        <label>Codice Fiscale:</label>
+        <input type="text" id="cfCliente" placeholder="Es. RSSMRA80A01H501U">
+
         <br>
         <input type="button" value="Conferma e Vai allo Scontrino" onclick="vaiAlloScontrino();">
         <br><br>
