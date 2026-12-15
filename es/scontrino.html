@@ -94,16 +94,20 @@
       function generaScontrino() {
         var carrelloNomi = testoInVettore(localStorage.getItem("carrelloNomi"));
         var carrelloPrezzi = testoInVettore(localStorage.getItem("carrelloPrezzi"));
+        var anagrafica = testoInVettore(localStorage.getItem("anagraficaCliente"));
         var areaScontrino = document.getElementById("areaDaStampare");
 
-        if (carrelloNomi.length == 0) {
-          areaScontrino.innerHTML = "<p>Nessun acquisto effettuato.</p>";
+        if (carrelloNomi.length == 0 || anagrafica.length < 3) {
+          areaScontrino.innerHTML = "<p>Nessun acquisto o dati anagrafici mancanti.</p>";
           return;
         }
 
         var totale = 0;
         var htmlTabella = "<h2>SCONTRINO FISCALE</h2>" +
-                          "<p>Negozio E-Commerce</p>" +
+                          "<p>Negozio E-Commerce Scolastico</p>" +
+                          "<hr>" +
+                          "<p><b>Cliente:</b> " + anagrafica[0] + " " + anagrafica[1] + "<br>" +
+                          "<b>Codice Fiscale:</b> " + anagrafica[2] + "</p>" +
                           "<table>" +
                           "<tr><th>Articolo</th><th>Prezzo</th></tr>";
 
@@ -122,7 +126,7 @@
         areaScontrino.innerHTML = htmlTabella;
       }
 
-      function stampa() {
+      function stampaConPrintJS() {
         printJS({
           printable: 'areaDaStampare',
           type: 'html',
@@ -144,7 +148,7 @@
     <div class="contenitore">
       <div id="areaDaStampare"></div>
 
-      <input type="button" value="Stampa Scontrino" onclick="stampa();">
+      <input type="button" value="Stampa Scontrino (Print.js)" onclick="stampaConPrintJS();">
     </div>
 
   </body>
