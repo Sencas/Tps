@@ -1,142 +1,110 @@
 <!DOCTYPE html>
 <html>
-
-  <head>
-    <title>E-Commerce - Inserimento Prodotti</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-      }
-
-      .menu {
-        background-color: #333333;
-        overflow: hidden;
-        padding: 10px;
-      }
-
-      .menu a {
-        color: white;
-        text-decoration: none;
-        padding: 10px 15px;
-        display: inline-block;
-      }
-
-      .menu a:hover {
-        background-color: #555555;
-      }
-
-      .contenitore {
+<head>
+  <title>Inserimento Prodotti</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      margin: 15px;
+    }
+    .nav {
+      background-color: #dddddd;
+      padding: 8px;
+      margin-bottom: 20px;
+    }
+    .nav a {
+      margin-right: 15px;
+      color: black;
+      font-weight: bold;
+    }
+    .box {
+      width: 50%;
+      border: 1px solid black;
+      padding: 15px;
+    }
+    input[type="text"], input[type="number"] {
+      width: 95%;
+      margin-bottom: 10px;
+      padding: 4px;
+    }
+    @media screen and (max-width: 600px) {
+      .box {
         width: 90%;
-        max-width: 600px;
-        margin: 20px auto;
-        padding: 15px;
-        border: 1px solid #cccccc;
       }
-
-      input[type="text"], input[type="number"] {
-        width: 100%;
-        padding: 8px;
-        margin-top: 5px;
-        margin-bottom: 15px;
+      .nav a {
+        display: block;
+        margin-bottom: 5px;
       }
-
-      input[type="button"] {
-        padding: 10px 20px;
-        cursor: pointer;
+    }
+  </style>
+  <script type="text/javascript">
+    function converti(str) {
+      var v = [];
+      if (str == null || str == "") {
+        return v;
       }
-
-      @media only screen and (max-width: 600px) {
-        .menu a {
-          display: block;
-          width: 100%;
+      var temp = "";
+      for (var i = 0; i < str.length; i++) {
+        if (str[i] == ",") {
+          v.push(temp);
+          temp = "";
+        } else {
+          temp = temp + str[i];
         }
       }
-    </style>
+      v.push(temp);
+      return v;
+    }
 
-    <script type="text/javascript">
+    function inserisci() {
+      var n = document.getElementById("nome").value;
+      var p = document.getElementById("prezzo").value;
+      var d = document.getElementById("desc").value;
 
-      function testoInVettore(testo) {
-        var vettore = [];
-        if (testo == null || testo == "") {
-          return vettore;
-        }
-
-        var parola = "";
-        for (var i = 0; i < testo.length; i++) {
-          if (testo[i] == ",") {
-            vettore.push(parola);
-            parola = "";
-          } else {
-            parola = parola + testo[i];
-          }
-        }
-        vettore.push(parola);
-        return vettore;
+      if (n == "" || p == "") {
+        alert("Compila nome e prezzo");
+        return;
       }
 
-      function salvaProdotto() {
-        var nome = document.getElementById("nome").value;
-        var prezzo = document.getElementById("prezzo").value;
-        var descrizione = document.getElementById("descrizione").value;
+      var nomi = converti(localStorage.getItem("nomi"));
+      var prezzi = converti(localStorage.getItem("prezzi"));
+      var descrizioni = converti(localStorage.getItem("descrizioni"));
 
-        if (nome == "" || prezzo == "") {
-          alert("Inserisci almeno il nome e il prezzo!");
-          return;
-        }
+      nomi.push(n);
+      prezzi.push(p);
+      descrizioni.push(d);
 
-        var vetNomi = testoInVettore(localStorage.getItem("nomiProdotti"));
-        var vetPrezzi = testoInVettore(localStorage.getItem("prezziProdotti"));
-        var vetDescrizioni = testoInVettore(localStorage.getItem("descrizioniProdotti"));
+      localStorage.setItem("nomi", nomi);
+      localStorage.setItem("prezzi", prezzi);
+      localStorage.setItem("descrizioni", descrizioni);
 
-        vetNomi.push(nome);
-        vetPrezzi.push(prezzo);
-        vetDescrizioni.push(descrizione);
+      alert("Prodotto salvato");
 
-        localStorage.setItem("nomiProdotti", vetNomi);
-        localStorage.setItem("prezziProdotti", vetPrezzi);
-        localStorage.setItem("descrizioniProdotti", vetDescrizioni);
+      document.getElementById("nome").value = "";
+      document.getElementById("prezzo").value = "";
+      document.getElementById("desc").value = "";
+    }
+  </script>
+</head>
+<body>
 
-        alert("Prodotto inserito nel catalogo!");
+  <div class="nav">
+    <a href="inserimento.html">Inserimento</a>
+    <a href="pubblicazione.html">Negozio</a>
+    <a href="scontrino.html">Scontrino</a>
+  </div>
 
-        document.getElementById("nome").value = "";
-        document.getElementById("prezzo").value = "";
-        document.getElementById("descrizione").value = "";
-      }
+  <div class="box">
+    <h3>Nuovo articolo</h3>
+    Nome:<br>
+    <input type="text" id="nome"><br>
+    Prezzo:<br>
+    <input type="number" id="prezzo"><br>
+    Descrizione:<br>
+    <input type="text" id="desc"><br><br>
+    <input type="button" value="Salva" onclick="inserisci()">
+  </div>
 
-    </script>
-  </head>
-
-  <body>
-
-    <div class="menu">
-      <a href="inserimento.html">1. Inserimento Oggetti</a>
-      <a href="pubblicazione.html">2. Negozio / Pubblicazione</a>
-      <a href="scontrino.html">3. Scontrino Acquisto</a>
-    </div>
-
-    <div class="contenitore">
-      <h2>Inserisci un nuovo oggetto in vendita</h2>
-
-      <label>Nome prodotto:</label>
-      <input type="text" id="nome">
-
-      <label>Prezzo (€):</label>
-      <input type="number" id="prezzo">
-
-      <label>Descrizione:</label>
-      <input type="text" id="descrizione">
-
-      <input type="button" value="Aggiungi al Catalogo" onclick="salvaProdotto();">
-    </div>
-
-  </body>
-
+</body>
 </html>
