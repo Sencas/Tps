@@ -126,7 +126,7 @@
         areaScontrino.innerHTML = htmlTabella;
       }
 
-      function stampaConPrintJS() {
+      function stampa() {
         printJS({
           printable: 'areaDaStampare',
           type: 'html',
@@ -148,7 +148,7 @@
     <div class="contenitore">
       <div id="areaDaStampare"></div>
 
-      <input type="button" value="Stampa Scontrino (Print.js)" onclick="stampaConPrintJS();">
+      <input type="button" value="Stampa Scontrino" onclick="stampa();">
     </div>
 
   </body>
